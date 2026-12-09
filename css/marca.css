@@ -1,0 +1,89 @@
+/* ==========================================================================
+   MARCA: cores, fontes e medidas.
+   Para usar esta base no site de um cliente, copie este arquivo e troque
+   só os valores. O resto do CSS usa apenas as variáveis de "Papéis".
+   ========================================================================== */
+
+@font-face {
+  font-family: "Unbounded";
+  src: url("../fonts/unbounded-latin.woff2") format("woff2");
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Cores da marca */
+  --rio: #0E6B66;
+  --rio-claro: #DCEBE7;
+  --canion: #B04F22;
+  --canion-escuro: #96421B;      /* botão pressionado ou com o mouse em cima */
+  --canion-claro: #E58A55;       /* ação sobre fundo escuro */
+  --canion-claro-forte: #F09A68;
+  --areia: #F7F0E6;
+  --areia-escura: #ECE2D2;
+  --rocha: #1A2627;
+  --texto-suave: #4A5657;
+  --linha: #D3C6B3;
+  --branco: #FFFFFF;
+
+  /* Papéis (é isto que o resto do CSS usa) */
+  --cor-fundo: var(--areia);
+  --cor-texto: var(--rocha);
+  --cor-texto-suave: var(--texto-suave);
+  --cor-link: var(--rio);
+  --cor-destaque: var(--rio);
+  --cor-acao: var(--canion);
+  --cor-acao-forte: var(--canion-escuro);
+  --cor-acao-texto: var(--branco);
+  --cor-linha: var(--linha);
+  --cor-foco: var(--rocha);
+
+  --cor-escuro-fundo: var(--rocha);
+  --cor-escuro-texto: var(--areia);
+  --cor-escuro-texto-suave: #C9C2B6;
+  --cor-escuro-acao: var(--canion-claro);
+  --cor-escuro-acao-forte: var(--canion-claro-forte);
+  --cor-escuro-acao-texto: var(--rocha);
+
+  /* Fontes */
+  --fonte-titulo: "Unbounded", "Arial Black", sans-serif;
+  --fonte-texto: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Tamanhos de texto (celular → computador) */
+  --t-h1: clamp(1.875rem, 1.25rem + 3.2vw, 3.5rem);
+  --t-h2: clamp(1.5rem, 1.15rem + 1.7vw, 2.375rem);
+  --t-h3: clamp(1.1875rem, 1.1rem + 0.35vw, 1.3125rem);
+  --t-texto: 1.125rem;
+  --t-pequeno: 1rem;
+
+  /* Espaços (base de 4 px) */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+  --e-8: 4rem;
+  --e-9: 6rem;
+
+  /* Formas */
+  --raio-balao: 18px;
+  --raio-bloco: 22px;
+  --raio-tela: 32px;
+  --raio-pilula: 999px;
+
+  /* Larguras */
+  --largura-max: 72rem;
+  --largura-texto: 38rem;
+  --margem-lateral: 1.25rem;
+}

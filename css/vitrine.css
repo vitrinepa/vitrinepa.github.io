@@ -1,0 +1,335 @@
+/* ==========================================================================
+   VITRINE PA: o que é só desta página (abertura com mapa, conversa,
+   passos, seção "está começando", preço). Num site de cliente, este arquivo
+   é substituído por um css/loja.css próprio.
+   ========================================================================== */
+
+/* ---- Topo -------------------------------------------------------------- */
+.topo__linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-4);
+  min-height: 4.25rem;
+}
+
+.topo__marca {
+  display: block;
+  border-radius: 6px;
+}
+
+.topo__marca img {
+  width: auto;
+  height: 2.25rem;
+}
+
+.topo__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+}
+
+/* ---- Abertura ---------------------------------------------------------- */
+.abertura__grade {
+  display: flex;
+  flex-direction: column;
+}
+
+.abertura__texto {
+  padding-block: var(--e-5) var(--e-8);
+}
+
+.abertura__sub {
+  max-width: 34rem;
+  margin-top: var(--e-4);
+  color: var(--cor-texto-suave);
+  font-size: 1.1875rem;
+}
+
+.abertura__texto .botao {
+  margin-top: var(--e-6);
+}
+
+.abertura__nota {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  margin-top: var(--e-4);
+  font-weight: 700;
+}
+
+.abertura__nota .icone {
+  fill: var(--cor-destaque);
+}
+
+/* no celular, o mapa vem primeiro, como uma faixa de ponta a ponta */
+.abertura__mapa {
+  order: -1;
+  height: clamp(7rem, 40vw - 2rem, 10.5rem); /* mais baixa em celular pequeno, para o botão caber na primeira tela */
+  margin: 0 calc(-1 * var(--margem-lateral));
+  overflow: hidden;
+  background: var(--areia-escura);
+}
+
+.abertura__mapa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- O problema -------------------------------------------------------- */
+.problema__grade {
+  display: grid;
+  gap: var(--e-7);
+}
+
+.problema__texto p {
+  max-width: var(--largura-texto);
+  margin-top: var(--e-5);
+  color: var(--cor-texto-suave);
+}
+
+.conversa {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--e-3);
+}
+
+.conversa li {
+  max-width: 85%;
+  padding: var(--e-3) var(--e-4);
+  border-radius: 4px var(--raio-balao) var(--raio-balao) var(--raio-balao);
+  background: var(--areia);
+  color: var(--rocha);
+  font-size: 1.1875rem;
+  line-height: 1.35;
+}
+
+.conversa li:nth-child(even) {
+  margin-left: var(--e-6);
+}
+
+.problema__virada {
+  max-width: var(--largura-texto);
+  margin-top: var(--e-7);
+  padding-left: var(--e-5);
+  border-left: 4px solid var(--canion-claro);
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+/* ---- Como funciona ----------------------------------------------------- */
+.passos {
+  list-style: none;
+  counter-reset: passo;
+  display: grid;
+  gap: var(--e-5);
+}
+
+.passos li {
+  counter-increment: passo;
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  column-gap: var(--e-4);
+  align-items: start;
+}
+
+.passos li::before {
+  content: counter(passo);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--areia);
+  color: var(--rio);
+  font-family: var(--fonte-titulo);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.passos h3 {
+  padding-top: 0.55rem;
+}
+
+.passos p {
+  margin-top: var(--e-2);
+}
+
+/* o passo que é o diferencial: "só paga se aprovar" */
+.passos .passo--destaque {
+  margin-inline: calc(-1 * var(--e-3));
+  padding: var(--e-5) var(--e-3);
+  border-radius: var(--raio-bloco);
+  background: var(--areia);
+  color: var(--rocha);
+}
+
+.passos .passo--destaque::before {
+  background: var(--rio);
+  color: var(--areia);
+}
+
+/* ---- O que vem incluso ------------------------------------------------- */
+.incluso .lista-check {
+  max-width: 60rem;
+}
+
+/* ---- A Vitrine PA está começando ------------------------------------ */
+.comecando {
+  max-width: var(--largura-texto);
+  font-size: 1.1875rem;
+}
+
+.comecando a {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---- Preço ------------------------------------------------------------- */
+.preco__grade {
+  display: grid;
+  gap: var(--e-6);
+  align-items: start;
+}
+
+.preco__bloco {
+  max-width: 34rem;
+  padding: var(--e-6) var(--e-5);
+  border-radius: var(--raio-bloco);
+}
+
+.preco__rotulo {
+  color: var(--canion-claro);
+  font-weight: 700;
+}
+
+.preco__valor {
+  margin-top: var(--e-2);
+  font-family: var(--fonte-titulo);
+  font-size: clamp(3.5rem, 2.5rem + 6vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.preco__moeda {
+  font-size: 0.4em;
+  letter-spacing: 0;
+  vertical-align: 0.95em;
+  margin-right: 0.1em;
+}
+
+.preco__condicao {
+  margin-top: var(--e-3);
+}
+
+.preco__bloco .lista-check {
+  margin-top: var(--e-5);
+  padding-top: var(--e-5);
+  border-top: 1px solid rgb(247 240 230 / 0.2);
+}
+
+.preco__bloco .botao {
+  margin-top: var(--e-6);
+}
+
+.preco__manutencao {
+  max-width: 30rem;
+  padding: var(--e-5);
+  border: 2px solid var(--cor-linha);
+  border-radius: var(--raio-bloco);
+}
+
+.preco__manutencao-valor {
+  margin-top: var(--e-2);
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--rio);
+}
+
+.preco__manutencao-valor + p {
+  margin-top: var(--e-2);
+}
+
+/* ---- Telas maiores ----------------------------------------------------- */
+@media (min-width: 48rem) {
+  .topo__marca img {
+    height: 2.5rem;
+  }
+
+  .problema__grade {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: var(--e-8);
+  }
+
+  .passos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--e-6);
+  }
+
+  .passos li {
+    grid-template-columns: 1fr;
+    row-gap: var(--e-4);
+    align-content: start;
+  }
+
+  .passos li::before {
+    grid-row: auto;
+  }
+
+  .passos h3 {
+    padding-top: 0;
+  }
+
+  .passos .passo--destaque {
+    margin: calc(-1 * var(--e-5));
+    padding: var(--e-5);
+  }
+
+  .incluso .lista-check {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--e-7);
+  }
+
+  .preco__grade {
+    grid-template-columns: auto 1fr;
+    gap: var(--e-7);
+    align-items: end;
+  }
+
+  .preco__bloco {
+    padding: var(--e-7) var(--e-7);
+  }
+}
+
+@media (min-width: 60rem) {
+  .abertura__grade {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: var(--e-8);
+    padding-block: var(--e-7) var(--e-9);
+  }
+
+  .abertura__texto {
+    padding-block: 0;
+  }
+
+  .abertura__mapa {
+    order: 0;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 36rem;
+    margin: 0;
+    border-radius: var(--raio-tela);
+  }
+}
