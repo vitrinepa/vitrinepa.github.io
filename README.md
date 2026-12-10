@@ -57,9 +57,7 @@ Para parar o servidor, aperte `Ctrl+C` no terminal.
 
 Escrevi estes trechos com base no que foi combinado. Confira se valem para o seu negócio:
 
-- **Preço:** "Pagamento único, só depois que você aprovar a página" e "Ajustes até a página ficar do seu jeito" (seção Preço).
 - **Prazo:** "A página fica pronta em poucos dias" (Perguntas frequentes). Se quiser prometer um prazo fixo, troque aqui.
-- **Endereço:** "Sua página já vem com um endereço pronto para compartilhar, sem custo a mais" e "o registro [do domínio] é pago à parte, uma vez por ano" (Perguntas frequentes).
 
 ## Publicar no GitHub Pages
 
